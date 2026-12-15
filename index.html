@@ -40,11 +40,6 @@
     }
     .set-card .links a:hover { border-color: var(--accent); color: var(--accent); }
     .set-card .links a.primary { background: var(--accent); color: #06201f; border-color: var(--accent); }
-    .note { border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; background: var(--panel-2); }
-    .note h3 { margin: 0 0 10px; font-size: 16px; }
-    .note ul { margin: 0; padding-left: 20px; color: var(--muted); font-size: 14px; }
-    .note li { margin-bottom: 8px; }
-    .note b { color: var(--text); }
     @media (max-width: 900px) {
       .set-grid { grid-template-columns: 1fr; }
       .index-hero h1 { font-size: 28px; }
@@ -66,8 +61,8 @@
     <p class="kicker">Product Page Library</p>
     <h1>KL24-767 系列　3 套商品详情页</h1>
     <p class="lede" style="max-width: 780px;">
-      素材全部来自项目里的「鞋」目录（实拍图、白底图、场景图、配件图）。
-      每套商品都有独立的中文版和英文版页面，页面互不影响，可以分别给不同站点的运营使用。
+      三套配色与用途：黑色全场景、数码迷彩户外、毛毡底涉水。每套都有独立的中文版和英文版页面，
+      点进卡片即可查看。
     </p>
   </section>
 
@@ -117,28 +112,11 @@
     </div>
   </section>
 
-  <!-- 使用说明：给零基础看的 -->
-  <section class="section wrap">
-    <p class="eyebrow">How To Use</p>
-    <h2>怎么用这几页文件</h2>
-
-    <div class="note">
-      <h3>打开 / 修改 / 上线</h3>
-      <ul>
-        <li><b>打开</b>：双击任意 <b>set-*.html</b> 文件，就会用系统默认浏览器打开，不需要联网、不需要装软件。</li>
-        <li><b>改文字</b>：用记事本或 VS Code 打开 HTML 文件，直接改标签之间（<b>&lt;h2&gt;</b>、<b>&lt;p&gt;</b> 里面）的中文或英文即可，改完保存、刷新浏览器就能看到。</li>
-        <li><b>改颜色</b>：打开 <b>assets/style.css</b>，最上面 <b>:root</b> 里的 <b>--accent</b> 是主色（现在是青绿），<b>--bg</b> 是页面底色，改这两个就能换整体风格。</li>
-        <li><b>换图片</b>：把新图放进 <b>assets/img/</b>，再在 HTML 里把图片的 <b>src</b> 属性改成新文件名即可。</li>
-        <li><b>上线</b>：把「商品详情页」整个文件夹上传到店铺或网站服务器，链接指向对应的 .html 即可；也可以直接把 HTML 内容粘到支持 HTML 的详情页编辑器里。</li>
-        <li><b>图片说明</b>：所有图片都是「鞋」目录里的原始素材，经统一压缩后放在 assets/img，文件名已改成英文，避免链接里的空格和中文导致打不开。</li>
-      </ul>
-    </div>
-  </section>
 </main>
 
 <footer>
   <div class="wrap foot-row">
-    <div>KL24-767 系列商品详情页样例　|　文案与参数请按实际商品核对后使用</div>
+    <div>KL24-767 系列 · 黑色 / 数码迷彩 / 毛毡底涉水</div>
     <div>共 6 个详情页（3 套 × 中英文）</div>
   </div>
 </footer>
