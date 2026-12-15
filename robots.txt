@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ultrarace.github.io/shoes-detail/sitemap.xml
