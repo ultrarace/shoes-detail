@@ -1,0 +1,421 @@
+/* =========================================================
+   商品详情页公用样式表（style.css）
+   作用：6 个详情页（3 套商品 × 中英文）都引用这一个文件，
+        改一处即可全部生效。
+   说明：文件里没有任何「框架」，全部是原生 CSS，
+        零基础也能直接看懂、直接改颜色和字号。
+   ========================================================= */
+
+/* ---------- 1. 全局变量：想换配色，只改这里这几行 ---------- */
+:root {
+  --bg: #0c0e0f;          /* 页面底色（近黑） */
+  --panel: #14181a;       /* 卡片底色 */
+  --panel-2: #1b2023;     /* 次级卡片底色 */
+  --line: #2b3236;        /* 分割线 / 边框颜色 */
+  --text: #eef1f0;        /* 主要文字颜色 */
+  --muted: #98a3a5;       /* 次要文字（说明文字）颜色 */
+  --accent: #35d6cf;      /* 主强调色（对应鞋上的 LINK 绿标） */
+  --accent-soft: rgba(53, 214, 207, 0.14);
+  --warm: #e8b455;        /* 次强调色（价格、提示） */
+  --radius: 14px;         /* 圆角大小 */
+  --maxw: 1120px;         /* 内容最大宽度 */
+}
+
+/* ---------- 2. 基础重置：去掉浏览器默认的边距 ---------- */
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; } /* 点导航时平滑滚动到对应区块 */
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; }  /* 图片自适应，不会撑破页面 */
+a { color: inherit; text-decoration: none; }
+
+/* 页面内容统一居中，并留出左右安全边距 */
+.wrap {
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ---------- 3. 顶部导航条（滚动时一直吸在页面顶部） ---------- */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(12, 14, 15, 0.86);
+  backdrop-filter: blur(10px);   /* 背景毛玻璃效果 */
+  border-bottom: 1px solid var(--line);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 60px;
+}
+
+.brand {
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.brand span { color: var(--accent); } /* 品牌名里的小色块 */
+
+.nav-links {
+  display: flex;
+  gap: 18px;
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--muted);
+  overflow-x: auto;   /* 手机上横向滚动，不换行挤压 */
+  white-space: nowrap;
+}
+
+.nav-links a:hover { color: var(--accent); }
+
+/* 语言切换按钮（中文版 ↔ 英文版 互相跳转） */
+.lang {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 12px;
+  color: var(--text);
+  white-space: nowrap;
+}
+.lang:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ---------- 4. 首屏（Hero）：左边大图，右边文案 ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr; /* 图片稍宽一点 */
+  gap: 42px;
+  align-items: center;
+  padding: 54px 0 40px;
+}
+
+.hero-media {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.hero-media img { width: 100%; height: 100%; object-fit: cover; }
+
+/* 图片左上角的小标签 */
+.hero-tag {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  background: var(--accent);
+  color: #06201f;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.kicker {
+  color: var(--accent);
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+}
+
+.hero h1 {
+  font-size: 44px;
+  line-height: 1.18;
+  margin: 0 0 16px;
+  letter-spacing: -0.01em;
+}
+
+.hero h1 small {           /* 标题后面的小字（型号等） */
+  display: block;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--muted);
+  letter-spacing: 0.18em;
+  margin-top: 12px;
+}
+
+.lede { color: #c7d0d1; font-size: 16px; margin: 0 0 22px; }
+
+/* 三个小徽章：双旋钮 / 换底 / 尺码 */
+.badges { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+
+.badge {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 13px;
+  color: #d6dedf;
+}
+.badge b { color: var(--accent); }   /* 徽章里的关键字高亮 */
+
+/* 行动按钮 */
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.btn {
+  display: inline-block;
+  padding: 13px 26px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 15px;
+  border: 1px solid transparent;
+}
+
+.btn-main { background: var(--accent); color: #06201f; }
+.btn-main:hover { background: #5ee7e0; }
+
+.btn-ghost { border-color: var(--line); color: var(--text); }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ---------- 5. 数据条：一排 4 个关键数字 ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.stat {
+  padding: 20px 16px;
+  text-align: center;
+  border-right: 1px solid var(--line);
+  background: var(--panel);
+}
+.stat:last-child { border-right: 0; }
+
+.stat b { display: block; font-size: 24px; color: var(--accent); line-height: 1.3; }
+.stat small { color: var(--muted); font-size: 12px; }
+
+/* ---------- 6. 通用区块 ---------- */
+.section { padding: 62px 0 10px; scroll-margin-top: 70px; } /* 锚点跳转时避开导航条 */
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin: 0 0 10px;
+}
+
+.section h2 {
+  font-size: 30px;
+  line-height: 1.3;
+  margin: 0 0 12px;
+}
+
+.section .sub { color: var(--muted); margin: 0 0 30px; max-width: 760px; }
+
+/* ---------- 7. 卡片网格 ---------- */
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+}
+
+.card h3 { margin: 0 0 8px; font-size: 17px; }
+.card p { margin: 0; color: var(--muted); font-size: 14px; }
+
+/* 卡片左上角的序号（01 / 02 ...） */
+.card .num {
+  color: var(--accent);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  margin-bottom: 10px;
+}
+
+/* ---------- 8. 材质拆解：左图右表 ---------- */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.split-media {
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+
+/* 参数行：左标题，右说明，一行一条 */
+.spec-list { display: grid; gap: 0; }
+
+.spec-row {
+  display: grid;
+  grid-template-columns: 132px 1fr;
+  gap: 16px;
+  padding: 13px 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 14px;
+}
+.spec-row span { color: var(--muted); }
+.spec-row b { font-weight: 600; color: var(--text); }
+
+/* ---------- 9. 三种底片卡片 ---------- */
+.sole-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.sole-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.sole-card .body { padding: 18px 20px 22px; }
+.sole-card h3 { margin: 0 0 6px; font-size: 18px; }
+.sole-card p { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+.sole-card .tag {
+  display: inline-block;
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* ---------- 10. 换底三步 ---------- */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+
+.step {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+}
+.step .n {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #06201f;
+  font-weight: 800;
+  display: grid; place-items: center;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+.step h3 { margin: 0 0 6px; font-size: 16px; }
+.step p { margin: 0; color: var(--muted); font-size: 14px; }
+
+/* ---------- 11. 场景大图 ---------- */
+.scene-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+
+.scene {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.scene img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+
+.scene .cap {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 26px 20px 16px;
+  background: linear-gradient(to top, rgba(8, 10, 11, 0.92), rgba(8, 10, 11, 0));
+  font-size: 15px;
+  font-weight: 700;
+}
+.scene .cap small { display: block; color: #c3cccd; font-weight: 400; font-size: 13px; }
+
+/* ---------- 12. 图片墙（细节多角度） ---------- */
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.gallery img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.gallery .wide { grid-column: span 2; aspect-ratio: 2 / 1; }
+
+/* ---------- 13. 尺码表 ---------- */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+
+table { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 560px; }
+th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--line); }
+th { background: var(--panel-2); color: #cfd8d9; font-weight: 600; white-space: nowrap; }
+tbody tr:last-child td { border-bottom: 0; }
+td { color: #dbe2e3; }
+tr.hint td { color: var(--warm); }   /* 需要特别提醒的行，用暖色 */
+
+/* 尺码建议的小提示块 */
+.tips {
+  margin-top: 18px;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 10px 10px 0;
+  padding: 16px 18px;
+  font-size: 14px;
+  color: #d6e4e4;
+}
+.tips b { color: var(--accent); }
+
+/* ---------- 14. 常见问题（点开才显示答案） ---------- */
+details {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 12px;
+}
+details summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 15px;
+  list-style: none;
+}
+details summary::-webkit-details-marker { display: none; }
+details summary::after { content: "＋"; float: right; color: var(--accent); }
+details[open] summary::after { content: "－"; }
+details p { margin: 10px 0 0; color: var(--muted); font-size: 14px; }
+
+/* ---------- 15. 页脚 ---------- */
+footer {
+  margin-top: 70px;
+  border-top: 1px solid var(--line);
+  padding: 34px 0 54px;
+  color: var(--muted);
+  font-size: 13px;
+}
+footer .foot-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; }
+footer a:hover { color: var(--accent); }
+
+/* ---------- 16. 手机适配：屏幕变窄时改成单列 ---------- */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; gap: 26px; padding: 30px 0; }
+  .hero h1 { font-size: 32px; }
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: 1fr; }
+  .split { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr; }
+  .scene-grid { grid-template-columns: 1fr; }
+  .gallery { grid-template-columns: repeat(2, 1fr); }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .stat:nth-child(2n) { border-right: 0; }
+  .stat:nth-child(-n + 2) { border-bottom: 1px solid var(--line); }
+  .nav-links { display: none; } /* 手机上隐藏导航链接，留出放置语言按钮的空间 */
+  .section { padding: 44px 0 6px; }
+  .section h2 { font-size: 24px; }
+}

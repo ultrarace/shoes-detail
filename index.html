@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<!-- =====================================================================
+     详情页总目录（导航页）
+     打开方式：双击本文件即可。
+     这一页的作用：把 3 套商品 × 中英文 = 6 个详情页列出来，
+     点任意一张卡片就能打开对应的详情页。
+     想新增一套商品：复制任意一个 set-*.html 改名，再在下面复制一张卡片即可。
+     ===================================================================== -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KL24-767 系列 · 商品详情页目录（中英文）</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    /* 本页专用的一点补充样式（不影响其他详情页） */
+    .index-hero { padding: 46px 0 26px; }
+    .index-hero h1 { font-size: 40px; margin: 0 0 14px; }
+    .set-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .set-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .set-card img { width: 100%; aspect-ratio: 16 / 11; object-fit: cover; }
+    .set-card .body { padding: 18px 20px 20px; flex: 1; display: flex; flex-direction: column; }
+    .set-card h3 { margin: 0 0 6px; font-size: 18px; }
+    .set-card p { margin: 0 0 16px; color: var(--muted); font-size: 13px; flex: 1; }
+    .set-card .links { display: flex; gap: 10px; }
+    .set-card .links a {
+      flex: 1;
+      text-align: center;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 0;
+      font-size: 13px;
+    }
+    .set-card .links a:hover { border-color: var(--accent); color: var(--accent); }
+    .set-card .links a.primary { background: var(--accent); color: #06201f; border-color: var(--accent); }
+    .note { border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; background: var(--panel-2); }
+    .note h3 { margin: 0 0 10px; font-size: 16px; }
+    .note ul { margin: 0; padding-left: 20px; color: var(--muted); font-size: 14px; }
+    .note li { margin-bottom: 8px; }
+    .note b { color: var(--text); }
+    @media (max-width: 900px) {
+      .set-grid { grid-template-columns: 1fr; }
+      .index-hero h1 { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <div class="brand">KL24-767 <span>/</span> 商品详情页目录</div>
+    <a class="lang" href="set-a-black-en.html">直接看英文版</a>
+  </div>
+</header>
+
+<main>
+  <!-- 目录页头部 -->
+  <section class="wrap index-hero">
+    <p class="kicker">Product Page Library</p>
+    <h1>KL24-767 系列　3 套商品详情页</h1>
+    <p class="lede" style="max-width: 780px;">
+      素材全部来自项目里的「鞋」目录（实拍图、白底图、场景图、配件图）。
+      每套商品都有独立的中文版和英文版页面，页面互不影响，可以分别给不同站点的运营使用。
+    </p>
+  </section>
+
+  <!-- 三套商品，每套两张卡片入口 -->
+  <section class="wrap" style="padding-bottom: 10px;">
+    <div class="set-grid">
+
+      <!-- 第 1 套：黑色战术跑鞋 -->
+      <article class="set-card">
+        <img src="assets/img/black-studio.jpg" alt="黑色战术跑鞋" />
+        <div class="body">
+          <h3>第 1 套 · 黑色战术跑鞋</h3>
+          <p>主打「一鞋三底」：钢钉底 / 橡胶底 / 毛毡底，覆盖冰雪、山路、礁石与通勤。</p>
+          <div class="links">
+            <a class="primary" href="set-a-black-cn.html">中文版</a>
+            <a href="set-a-black-en.html">English</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 第 2 套：迷彩战术靴 -->
+      <article class="set-card">
+        <img src="assets/img/camo-hero.jpg" alt="迷彩战术靴" />
+        <div class="body">
+          <h3>第 2 套 · 迷彩战术靴</h3>
+          <p>主打数码迷彩配色：耐脏、户外低调、易打理，同款鞋身双旋钮与可换底结构。</p>
+          <div class="links">
+            <a class="primary" href="set-b-camo-cn.html">中文版</a>
+            <a href="set-b-camo-en.html">English</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 第 3 套：岛礁钓鱼 / 涉水版 -->
+      <article class="set-card">
+        <img src="assets/img/felt-boot.jpg" alt="毛毡底钓鱼鞋" />
+        <div class="body">
+          <h3>第 3 套 · 岛礁钓鱼鞋（毛毡底）</h3>
+          <p>主打涉水防滑：高密度毛毡抓青苔，下水用毛毡、上岸换橡胶，久站不累。</p>
+          <div class="links">
+            <a class="primary" href="set-c-fishing-cn.html">中文版</a>
+            <a href="set-c-fishing-en.html">English</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 使用说明：给零基础看的 -->
+  <section class="section wrap">
+    <p class="eyebrow">How To Use</p>
+    <h2>怎么用这几页文件</h2>
+
+    <div class="note">
+      <h3>打开 / 修改 / 上线</h3>
+      <ul>
+        <li><b>打开</b>：双击任意 <b>set-*.html</b> 文件，就会用系统默认浏览器打开，不需要联网、不需要装软件。</li>
+        <li><b>改文字</b>：用记事本或 VS Code 打开 HTML 文件，直接改标签之间（<b>&lt;h2&gt;</b>、<b>&lt;p&gt;</b> 里面）的中文或英文即可，改完保存、刷新浏览器就能看到。</li>
+        <li><b>改颜色</b>：打开 <b>assets/style.css</b>，最上面 <b>:root</b> 里的 <b>--accent</b> 是主色（现在是青绿），<b>--bg</b> 是页面底色，改这两个就能换整体风格。</li>
+        <li><b>换图片</b>：把新图放进 <b>assets/img/</b>，再在 HTML 里把图片的 <b>src</b> 属性改成新文件名即可。</li>
+        <li><b>上线</b>：把「商品详情页」整个文件夹上传到店铺或网站服务器，链接指向对应的 .html 即可；也可以直接把 HTML 内容粘到支持 HTML 的详情页编辑器里。</li>
+        <li><b>图片说明</b>：所有图片都是「鞋」目录里的原始素材，经统一压缩后放在 assets/img，文件名已改成英文，避免链接里的空格和中文导致打不开。</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <div>KL24-767 系列商品详情页样例　|　文案与参数请按实际商品核对后使用</div>
+    <div>共 6 个详情页（3 套 × 中英文）</div>
+  </div>
+</footer>
+
+</body>
+</html>
